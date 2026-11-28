@@ -499,6 +499,17 @@ app.delete('/api/reportes/:id', (req, res) => {
     res.status(200).json({ success: true, message: "Reporte eliminado", data: eliminado[0] });
 });
 
+// ==========================================
+// SERVIR EL FRONTEND (carpeta dist generada por Vite)
+// ==========================================
+const path = require('path');
+const distPath = path.join(__dirname, '..', 'dist');
+app.use(express.static(distPath));
+app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(distPath, 'index.html'));
+});
+
 // Iniciar servidor
 app.listen(PORT, () => {
     console.log(`Servidor de YunaAlerta corriendo en http://localhost:${PORT}`);
